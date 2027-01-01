@@ -350,6 +350,16 @@ Run the full RoboTwin task set:
 
 This evaluates every task listed in RoboTwin's `_eval_step_limit.yml` with the configured episode count. `dataset_stats.json` is resolved automatically from the checkpoint parent directories for the standard `g05-robotwin20` layout. Pass `EVALUATION.dataset_stats_path=/path/to/dataset_stats.json` only when the stats file lives elsewhere. Results are written under `evaluate_results/robotwin/<ckpt_tag>/<timestamp>/`, while RoboTwin-rendered videos remain under `third_party/RoboTwin/eval_result/`.
 
+### Bimanual YAM fine-tuning example
+
+[![G0.5 on RoboColosseum YAM, 75.2% success after fine-tuning](https://img.shields.io/badge/RoboColosseum%20%C2%B7%20YAM-75.2%25%20success-4555A7?style=for-the-badge)](https://physicalysis.com/tools/robocolosseum?arm=yam&model=g05)
+
+RoboColosseum used [a YAM task config](https://github.com/RoboColosseum/robocolosseum-finetune-yam/blob/ed7733fc5392801f83e30432e63182769d177e44/configs/galaxea/task/yam.yaml) and [a dataset config](https://github.com/RoboColosseum/robocolosseum-finetune-yam/blob/ed7733fc5392801f83e30432e63182769d177e44/configs/galaxea/data/yam.yaml) outside the GalaxeaVLA checkout. Its [training script](https://github.com/RoboColosseum/robocolosseum-finetune-yam/blob/ed7733fc5392801f83e30432e63182769d177e44/scripts/train/g05.sh) adds their directory to `hydra.searchpath` and selects `task=yam`.
+
+Across five separately fine-tuned tasks, G0.5 completed **94 of 125 trials** ([Table 2](https://arxiv.org/html/2611.02497v1#S4.T2)). For the drawer task, see the [checkpoint](https://huggingface.co/RoboColosseum/yam-drawer-g0.5/tree/9f71851c302972036aeb737d8fb7060fde1513f1) and [25 trial scores](https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K/blob/92ce78c1e34068547a8a7759736671081373316b/fine-tune/bimanual-yam-drawer-g05-evals/20261007_193126_G05/episode_logs.json).
+
+[Review all 25 drawer trials on Physicalysis](https://physicalysis.com/tools/robocolosseum?arm=yam&model=g05&task=drawer).
+
 ### 🔥 Fine-Tuning Base Models on Galaxea Robots
 
 To fine-tune our models with your own data, follow four steps. See [configs/QUICK_START.md](configs/QUICK_START.md) for the config hierarchy and common edit locations.
